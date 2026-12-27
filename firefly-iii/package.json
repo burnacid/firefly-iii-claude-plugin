@@ -1,0 +1,25 @@
+{
+  "name": "firefly-iii-claude-plugin",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/unit.test.mjs test/review.test.mjs",
+    "test:integration": "node --test test/integration.test.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/burnacid/firefly-iii-claude-plugin.git",
+    "directory": "firefly-iii"
+  }
+}

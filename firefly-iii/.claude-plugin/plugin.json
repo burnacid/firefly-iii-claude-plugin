@@ -1,0 +1,57 @@
+{
+  "name": "firefly-iii",
+  "version": "0.3.0",
+  "description": "Unofficial plugin that connects Claude to a self-hosted Firefly III personal finance manager. Read-only by default.",
+  "author": {
+    "name": "burnacid",
+    "url": "https://github.com/burnacid"
+  },
+  "homepage": "https://github.com/burnacid/firefly-iii-claude-plugin",
+  "repository": "https://github.com/burnacid/firefly-iii-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "firefly-iii",
+    "finance",
+    "budget",
+    "mcp"
+  ],
+  "userConfig": {
+    "url": {
+      "type": "string",
+      "title": "Firefly III URL",
+      "description": "Base URL of your instance, e.g. https://firefly.example.com",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "title": "Personal access token",
+      "description": "Create one in Firefly III under Options > Profile > OAuth > Personal Access Tokens",
+      "sensitive": true,
+      "required": true
+    },
+    "access_mode": {
+      "type": "string",
+      "title": "Access mode",
+      "description": "read-only: no changes possible. read-write: also create and update. full: also delete.",
+      "options": [
+        "read-only",
+        "read-write",
+        "full"
+      ],
+      "default": "read-only"
+    }
+  },
+  "mcpServers": {
+    "firefly": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/dist/server.mjs"
+      ],
+      "env": {
+        "FIREFLY_URL": "${user_config.url}",
+        "FIREFLY_TOKEN": "${user_config.token}",
+        "FIREFLY_ACCESS_MODE": "${user_config.access_mode}"
+      }
+    }
+  }
+}

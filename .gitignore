@@ -1,0 +1,6 @@
+node_modules/
+.env
+*.log
+# Reviews hold private financial data
+*review*.html
+review*.json

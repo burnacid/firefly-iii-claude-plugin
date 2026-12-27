@@ -1,0 +1,12 @@
+{
+  "name": "burnacid-plugins",
+  "owner": { "name": "burnacid", "url": "https://github.com/burnacid" },
+  "description": "Claude Code plugins by burnacid",
+  "plugins": [
+    {
+      "name": "firefly-iii",
+      "source": "./firefly-iii",
+      "description": "Query and (optionally) manage a self-hosted Firefly III instance. Unofficial."
+    }
+  ]
+}
